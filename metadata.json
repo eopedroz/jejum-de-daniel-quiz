@@ -1,0 +1,6 @@
+{
+  "name": "Jejum de Daniel Quiz",
+  "description": "Quiz interativo de diagnóstico espiritual para os 21 dias do Jejum de Daniel",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

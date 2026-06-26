@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --color-bg-primary: #FFFDF5;
+  --color-bg-secondary: #FFF8E7;
+  --color-bg-dark: #1A0F00;
+  --color-gold-primary: #C9A84C;
+  --color-gold-light: #F5D78E;
+  --color-gold-shine: #FFE9A0;
+  --color-amber: #F5A623;
+  --color-text-dark: #2C1A00;
+  --color-text-medium: #6B4C1E;
+  --color-text-light: #A07840;
+  --color-white: #FFFFFF;
+  --color-border: #C9A84C;
+  --color-shadow: rgba(201, 168, 76, 0.25);
+}
+
+/* Custom fade scrollbar or body backgrounds */
+body {
+  background: linear-gradient(to bottom, #FFFDF5, #FFF3D0);
+  background-attachment: fixed;
+  color: #2C1A00;
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(201, 168, 76, 0.1);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(201, 168, 76, 0.4);
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 168, 76, 0.6);
+}
+
+/* --- SPECIAL OFFER BRAND NEW ANIMATIONS --- */
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.shimmer-active {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-active::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 233, 160, 0) 0%,
+    rgba(255, 233, 160, 0.4) 50%,
+    rgba(255, 233, 160, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite linear;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.shimmer-active-fast::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 233, 160, 0) 0%,
+    rgba(255, 233, 160, 0.5) 50%,
+    rgba(255, 233, 160, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+  pointer-events: none;
+  z-index: 5;
+}
+
+@keyframes card-shimmer {
+  0% {
+    transform: translateX(-150%) skewX(-25deg);
+  }
+  100% {
+    transform: translateX(150%) skewX(-25deg);
+  }
+}
+
+.animate-card-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.animate-card-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.6) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-150%) skewX(-25deg);
+  animation: card-shimmer 3s infinite linear;
+  pointer-events: none;
+  z-index: 10;
+}
+
+@keyframes btn-shimmer {
+  0% {
+    left: -150%;
+  }
+  50% {
+    left: 150%;
+  }
+  100% {
+    left: 150%;
+  }
+}
+
+.animate-btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.animate-btn-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.7) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: btn-shimmer 2s infinite ease-in-out;
+  pointer-events: none;
+  z-index: 10;
+}
+
+@keyframes border-glow {
+  0%, 100% {
+    border-color: rgba(201, 168, 76, 0.6);
+    box-shadow: 0 10px 30px rgba(201, 168, 76, 0.25);
+  }
+  50% {
+    border-color: rgba(245, 166, 35, 1);
+    box-shadow: 0 10px 40px rgba(201, 168, 76, 0.45);
+  }
+}
+
+.animate-border-glow {
+  animation: border-glow 2.5s infinite ease-in-out;
+}
+
+@keyframes blink-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.animate-blink-slow {
+  animation: blink-slow 2s infinite ease-in-out;
+}
+
+@keyframes cta-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 20px rgba(201, 168, 76, 0.6);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow: 0 0 30px rgba(245, 166, 35, 0.8);
+  }
+}
+
+.animate-cta-pulse {
+  animation: cta-pulse 2s infinite ease-in-out;
+}
+
